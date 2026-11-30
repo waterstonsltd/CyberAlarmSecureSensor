@@ -1,0 +1,39 @@
+{
+  "name": "Zyxel USG FLEX",
+  "priority": 95,
+  "parserClass": "ZyxelParser",
+  "parserConfig": {
+    "allowActionValues": [
+      "allow",
+      "permit"
+    ],
+    "denyActionValues": [
+      "deny",
+      "block",
+      "reject"
+    ],
+    "dropActionValues": [
+      "drop"
+    ],
+    "sentBytesKeys": [
+      "sent"
+    ],
+    "receivedBytesKeys": [
+      "rcvd"
+    ]
+  },
+  "rules": [
+    {
+      "type": "ContainsAll",
+      "values": [
+        " src=\"",
+        " dst=\"",
+        " devID=\"",
+        " cat=\""
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    "cat=\"INTERFACE STATISTICS\""
+  ]
+}
