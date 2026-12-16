@@ -1,0 +1,36 @@
+{
+  "name": "Check Point System Noise",
+  "priority": 93,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAny",
+      "values": [
+        " xpand[",
+        " routed[",
+        " ipstcl2:",
+        " httpd2:",
+        " searchd[",
+        " httpauth:",
+        " CheckPoint "
+      ]
+    },
+    {
+      "type": "MustNotContain",
+      "values": [
+        "action:\"",
+        "CEF:"
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    " xpand[",
+    " routed[",
+    " ipstcl2:",
+    " httpd2:",
+    " searchd[",
+    " httpauth:",
+    " CheckPoint "
+  ]
+}

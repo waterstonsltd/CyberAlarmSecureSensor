@@ -1,0 +1,26 @@
+{
+  "name": "Windows Event XML (FortiClient EMS)",
+  "priority": 57,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAll",
+      "values": [
+        "<Event xmlns=",
+        "schemas.microsoft.com/win/2004/08/events/event"
+      ]
+    },
+    {
+      "type": "MustNotContain",
+      "values": [
+        "devname=",
+        "logid=",
+        "reporting_ip="
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    "<Event xmlns="
+  ]
+}
