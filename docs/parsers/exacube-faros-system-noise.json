@@ -1,0 +1,26 @@
+{
+  "name": "ExaCube FarOS System Noise",
+  "priority": 52,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAny",
+      "values": [
+        "charon-systemd[",
+        "netdata["
+      ]
+    },
+    {
+      "type": "MustNotContain",
+      "values": [
+        "SRC=",
+        "DST="
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    "charon-systemd[",
+    "netdata["
+  ]
+}

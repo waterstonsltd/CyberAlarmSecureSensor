@@ -1,0 +1,68 @@
+{
+	"name": "Check Point",
+	"priority": 94,
+	"parserClass": "KeyValueParser",
+	"parserConfig": {
+		"useRegex": true,
+		"regexPatternOverride": "(\\w+):\\s*(?:\"([^\"]*)\"|([^;\\]\\s]+))",
+		"sourceIpKeys": [
+			"src"
+		],
+		"destinationIpKeys": [
+			"dst"
+		],
+		"sourcePortKeys": [
+			"s_port"
+		],
+		"destinationPortKeys": [
+			"service"
+		],
+		"protocolKeys": [
+			"proto"
+		],
+		"actionKeys": [
+			"action",
+			"rule_action"
+		],
+		"allowActionValues": [
+			"Accept",
+			"Allow"
+		],
+		"denyActionValues": [
+			"Prevent",
+			"Reject",
+			"Block"
+		],
+		"dropActionValues": [
+			"Drop"
+		],
+		"closeActionValues": [],
+		"resetActionValues": [],
+		"timeoutActionValues": [],
+		"durationKeys": [
+			"duration"
+		],
+		"durationIsSeconds": true,
+		"totalBytesKeys": [
+			"bytes"
+		],
+		"isSourcePortOptional": true,
+		"isDestinationPortOptional": true
+	},
+	"rules": [
+		{
+			"type": "ContainsAll",
+			"values": [
+				"CheckPoint",
+				"action:\""
+			]
+		},
+		{
+			"type": "MustNotContain",
+			"values": [
+				"CEF:"
+			]
+		}
+	],
+	"ignoreIfContaining": []
+}

@@ -1,0 +1,23 @@
+{
+  "name": "PaloAlto System Noise",
+  "priority": 27,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAll",
+      "values": [
+        ",SYSTEM,"
+      ]
+    },
+    {
+      "type": "MustNotContain",
+      "values": [
+        "CEF:"
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    ",SYSTEM,"
+  ]
+}
