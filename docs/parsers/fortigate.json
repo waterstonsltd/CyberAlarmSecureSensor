@@ -1,0 +1,141 @@
+{
+	"name": "Fortigate",
+	"priority": 55,
+	"parserClass": "KeyValueParser",
+	"parserConfig": {
+		"useRegex": true,
+		"sourceIpKeys": [
+			"srcip",
+			"srcip6"
+		],
+		"destinationIpKeys": [
+			"dstip",
+			"dstip6"
+		],
+		"sourcePortKeys": [
+			"srcport"
+		],
+		"destinationPortKeys": [
+			"dstport"
+		],
+		"protocolKeys": [
+			"proto"
+		],
+		"actionKeys": [
+			"action"
+		],
+		"allowActionValues": [
+			"accept",
+			"pass",
+			"passthrough",
+			"exempt"
+		],
+		"denyActionValues": [
+			"deny",
+			"blocked"
+		],
+		"dropActionValues": [
+			"dropped"
+		],
+		"closeActionValues": [
+			"close"
+		],
+		"resetActionValues": [
+			"server-rst",
+			"client-rst"
+		],
+		"timeoutActionValues": [
+			"timeout"
+		],
+		"durationKeys": [
+			"duration"
+		],
+		"durationIsSeconds": true,
+		"sentBytesKeys": [
+			"sentbyte"
+		],
+		"receivedBytesKeys": [
+			"rcvdbyte"
+		],
+		"isSourcePortOptional": true,
+		"isDestinationPortOptional": true,
+		"deviceIdKeys": [
+			"devid",
+			"devname"
+		],
+		"translatedSourceIpKeys": [
+			"transip"
+		],
+		"sessionLogging": true,
+		"directionRules": [
+			{
+				"key": "srcintf",
+				"values": [
+					"root"
+				],
+				"direction": "Outbound"
+			},
+			{
+				"key": "srcintfrole",
+				"values": [
+					"wan"
+				],
+				"direction": "Inbound"
+			},
+			{
+				"key": "dstintfrole",
+				"values": [
+					"wan"
+				],
+				"direction": "Outbound"
+			},
+			{
+				"key": "subtype",
+				"values": [
+					"anomaly",
+					"ips"
+				],
+				"direction": "Inbound"
+			}
+		]
+	},
+	"rules": [
+		{
+			"type": "ContainsAny",
+			"values": [
+				"logid=\"0",
+				"devname=",
+				"type=\"traffic\"",
+				"reporting_ip="
+			]
+		},
+		{
+			"type": "MustNotContain",
+			"values": [
+				"CEF:",
+				"kernel:",
+				"srcintf=\"root\""
+			]
+		}
+	],
+	"ignoreIfContaining": [
+		"msg=\"cert-probe session\"",
+		"subtype=\"app-ctrl\"",
+		"subtype=\"webfilter\"",
+		"subtype=\"ssl\"",
+		"subtype=\"dns\"",
+		"subtype=\"emailfilter\"",
+		"subtype=\"dlp\"",
+		"subtype=\"file-filter\"",
+		"subtype=\"videofilter\"",
+		"subtype=\"casb\"",
+		"subtype=\"icap\"",
+		"subtype=\"voip\"",
+		"type=\"siem\"",
+		"type=\"securityevent\"",
+		"type=\"systemevent\"",
+		"type=\"event\"",
+		" type=securityevent",
+		" type=systemevent"
+	]
+}

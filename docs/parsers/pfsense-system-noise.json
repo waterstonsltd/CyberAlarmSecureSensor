@@ -1,0 +1,27 @@
+{
+  "name": "pfSense System Noise",
+  "priority": 24,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAny",
+      "values": [
+        " charon ",
+        " charon:",
+        " charon["
+      ]
+    },
+    {
+      "type": "MustNotContain",
+      "values": [
+        "filterlog"
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    " charon ",
+    " charon:",
+    " charon["
+  ]
+}
