@@ -1,0 +1,26 @@
+{
+  "name": "FortiGate Local (interim)",
+  "product": "Fortinet FortiGate",
+  "priority": 56,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAll",
+      "values": [
+        "type=\"traffic\"",
+        "srcintf=\"root\""
+      ]
+    },
+    {
+      "type": "MustNotContain",
+      "values": [
+        "CEF:",
+        "kernel:"
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    "srcintf=\"root\""
+  ]
+}
