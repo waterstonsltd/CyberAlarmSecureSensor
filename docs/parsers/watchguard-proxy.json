@@ -1,0 +1,20 @@
+{
+  "name": "WatchGuard Proxy",
+  "product": "WatchGuard Firebox",
+  "priority": 84,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAny",
+      "values": [
+        "msg_id=\"2CFF-",
+        "msg_id=\"1AFF-"
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    "msg_id=\"2CFF-",
+    "msg_id=\"1AFF-"
+  ]
+}
