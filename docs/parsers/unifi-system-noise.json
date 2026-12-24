@@ -1,0 +1,73 @@
+{
+  "name": "UniFi System Noise",
+  "product": "Ubiquiti UniFi",
+  "priority": 46,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAny",
+      "values": [
+        "hppe_",
+        "nss-dp ",
+        "ubios-udapi-server",
+        "ubnt-dpi",
+        "dpi-flow-stats",
+        "dnsAdBlock",
+        "ubnt-netmon",
+        "stahtd",
+        "wevent",
+        "libubnt",
+        "mcad",
+        "hostapd",
+        "dnsmasq",
+        "earlyoom[",
+        "syswrapper",
+        "ubnt-fanctrl[",
+        "mca-ctrl[",
+        "mca-monitor[",
+        "stamgr:",
+        "cfgmtd[",
+        "uplink-monitor[",
+        "ubntconf[",
+        "ucs-update",
+        "lldpcli[",
+        "autotxpow["
+      ]
+    },
+    {
+      "type": "MustNotContain",
+      "values": [
+        "SRC=",
+        "kernel: ["
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    "hppe_",
+    "nss-dp ",
+    "ubios-udapi-server",
+    "ubnt-dpi",
+    "dpi-flow-stats",
+    "dnsAdBlock",
+    "ubnt-netmon",
+    "stahtd",
+    "wevent",
+    "libubnt",
+    "mcad",
+    "hostapd",
+    "dnsmasq",
+    "earlyoom[",
+    "syswrapper",
+    "ubnt-fanctrl[",
+    "mca-ctrl[",
+    "mca-monitor[",
+    "stamgr:",
+    "cfgmtd[",
+    "uplink-monitor[",
+    "ubntconf[",
+    "ucs-update",
+    "lldpcli[",
+    "autotxpow["
+  ]
+}

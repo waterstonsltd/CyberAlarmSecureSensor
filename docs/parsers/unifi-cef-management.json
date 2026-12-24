@@ -1,0 +1,19 @@
+{
+  "name": "UniFi CEF Management",
+  "product": "Ubiquiti UniFi",
+  "priority": 79,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAll",
+      "values": [
+        "CEF:",
+        "Ubiquiti"
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    "CEF:"
+  ]
+}
