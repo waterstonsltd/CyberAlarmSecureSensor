@@ -1,0 +1,31 @@
+{
+  "name": "UniFi Kernel",
+  "product": "Ubiquiti UniFi",
+  "priority": 49,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAll",
+      "values": [
+        "kernel: ["
+      ]
+    },
+    {
+      "type": "ContainsAny",
+      "values": [
+        ",U6-",
+        ",UAP-",
+        ",US-",
+        ",USW-",
+        ",UDM-",
+        ",UXG-",
+        ",UGW-",
+        ",UCK-"
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    "kernel: ["
+  ]
+}

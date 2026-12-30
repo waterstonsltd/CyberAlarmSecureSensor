@@ -1,0 +1,49 @@
+{
+  "name": "Smoothwall",
+  "product": "Smoothwall",
+  "priority": 88,
+  "parserClass": "LinuxNetfilterParser",
+  "parserConfig": {
+    "sourceIpKeys": [ "SRC" ],
+    "destinationIpKeys": [ "DST" ],
+    "sourcePortKeys": [ "SPT" ],
+    "isSourcePortOptional": true,
+    "destinationPortKeys": [ "DPT" ],
+    "isDestinationPortOptional": true,
+    "protocolKeys": [ "PROTO" ],
+    "actionKeys": [],
+    "allowActionValues": [ "ACCEPT" ],
+    "denyActionValues": [ "REJECT" ],
+    "dropActionValues": [ "DROP" ],
+    "actionExtractRegex": "kernel:\\s+([A-Z]+)_.",
+    "actionCaptureGroup": 1,
+    "directionRules": [
+      { "contains": [ "DROP_OUTPUT", "ACCEPT_OUTPUT", "REJECT_OUTPUT" ], "direction": "Outbound" }
+    ]
+  },
+  "rules": [
+    {
+      "type": "ContainsAll",
+      "values": [ "kernel:" ]
+    },
+    {
+      "type": "ContainsAny",
+      "values": [
+        "DROP_FORWARD",
+        "ACCEPT_FORWARD",
+        "REJECT_FORWARD",
+        "DROP_INPUT",
+        "ACCEPT_INPUT",
+        "REJECT_INPUT",
+        "DROP_OUTPUT",
+        "ACCEPT_OUTPUT",
+        "REJECT_OUTPUT"
+      ]
+    },
+    {
+      "type": "MustNotContain",
+      "values": [ "Shorewall:", "snort[" ]
+    }
+  ],
+  "ignoreIfContaining": [ "DROP_OUTPUT", "ACCEPT_OUTPUT", "REJECT_OUTPUT" ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Mikrotik",
+  "product": "MikroTik",
+  "priority": 22,
+  "parserClass": "MikrotikParser",
+  "parserConfig": null,
+  "rules": [
+    { "type": "ContainsAll", "values": [ "firewall,", "connection-state:" ] },
+    { "type": "ContainsAny", "values": [ "in:", "out:" ] }
+  ]
+}

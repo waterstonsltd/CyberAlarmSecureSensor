@@ -1,0 +1,24 @@
+{
+  "name": "PaloAlto System Noise",
+  "product": "Palo Alto Networks",
+  "priority": 27,
+  "parserClass": "NullParser",
+  "parserConfig": null,
+  "rules": [
+    {
+      "type": "ContainsAll",
+      "values": [
+        ",SYSTEM,"
+      ]
+    },
+    {
+      "type": "MustNotContain",
+      "values": [
+        "CEF:"
+      ]
+    }
+  ],
+  "ignoreIfContaining": [
+    ",SYSTEM,"
+  ]
+}
